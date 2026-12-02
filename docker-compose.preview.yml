@@ -1,0 +1,6 @@
+# Local preview override: free port 4000 for the browser-facing app.
+# Run with: docker-compose -f docker-compose.yml -f docker-compose.preview.yml up -d --no-deps api
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:4001:4000"

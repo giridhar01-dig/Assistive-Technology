@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/*
+ * AccessBridge AI — Design System
+ * Semantic CSS custom properties power light/dark themes, high-contrast
+ * mode and dynamic text scaling. Tailwind utilities consume these tokens
+ * via `@theme inline`, so every token switches at runtime.
+ */
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+  --text-scale: 1;
+
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #64748b;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-text: #4338ca;
+  --primary-soft: #eef2ff;
+  --on-primary: #ffffff;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-text: #b91c1c;
+  --danger-soft: #fef2f2;
+  --on-danger: #ffffff;
+  --success: #15803d;
+  --success-text: #15803d;
+  --success-soft: #f0fdf4;
+  --on-success: #ffffff;
+  --warning: #b45309;
+  --warning-text: #92400e;
+  --warning-soft: #fffbeb;
+  --on-warning: #ffffff;
+  --info: #1d4ed8;
+  --info-text: #1d4ed8;
+  --info-soft: #eff6ff;
+  --on-info: #ffffff;
+  --focus-ring: #1d4ed8;
+  --overlay: rgb(15 23 42 / 0.6);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.1);
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #263449;
+  --surface-3: #334155;
+  --border: #334155;
+  --border-strong: #94a3b8;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-text: #a5b4fc;
+  --primary-soft: #312e81;
+  --on-primary: #ffffff;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-text: #fca5a5;
+  --danger-soft: #450a0a;
+  --on-danger: #ffffff;
+  --success: #15803d;
+  --success-text: #86efac;
+  --success-soft: #052e16;
+  --on-success: #ffffff;
+  --warning: #b45309;
+  --warning-text: #fcd34d;
+  --warning-soft: #451a03;
+  --on-warning: #ffffff;
+  --info: #1d4ed8;
+  --info-text: #93c5fd;
+  --info-soft: #172554;
+  --on-info: #ffffff;
+  --focus-ring: #93c5fd;
+  --overlay: rgb(0 0 0 / 0.7);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- High-contrast mode ---------- */
+[data-contrast="high"][data-theme="light"],
+:root:not([data-theme="dark"])[data-contrast="high"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --surface-3: #e0e0e0;
+  --border: #000000;
+  --border-strong: #000000;
+  --text: #000000;
+  --text-muted: #1a1a1a;
+  --primary: #32009a;
+  --primary-hover: #1a0052;
+  --primary-text: #32009a;
+  --primary-soft: #e8e0ff;
+  --on-primary: #ffffff;
+  --danger: #8f0000;
+  --danger-text: #8f0000;
+  --danger-soft: #ffe2e2;
+  --info-text: #0000c4;
+  --info-soft: #e0e6ff;
+  --success-text: #005c00;
+  --success-soft: #dcffe2;
+  --warning-text: #6b3f00;
+  --warning-soft: #ffefcc;
+  --focus-ring: #0000e6;
+}
+
+[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #0d0d0d;
+  --surface-3: #1a1a1a;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+  --text: #ffffff;
+  --text-muted: #e0e0e0;
+  --primary: #4f46e5;
+  --primary-hover: #6366f1;
+  --primary-text: #a5b4fc;
+  --primary-soft: #1e1b4b;
+  --on-primary: #ffffff;
+  --danger-text: #ffb3b3;
+  --danger-soft: #3d0000;
+  --info-text: #a8c7ff;
+  --info-soft: #001a4d;
+  --success-text: #a3ffb8;
+  --success-soft: #00330a;
+  --warning-text: #ffe08a;
+  --warning-soft: #3d2e00;
+  --focus-ring: #ffff00;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-on-warning: var(--on-warning);
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-info-soft: var(--info-soft);
+  --color-on-info: var(--on-info);
+  --color-focus-ring: var(--focus-ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-size: calc(16px * var(--text-scale, 1));
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Always keep a visible focus indicator (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Minimum comfortable target size (WCAG 2.5.8 AA is 24px; we aim higher) */
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  select,
+  label[for] {
+    touch-action: manipulation;
+  }
+}
+
+/* ---------- Reduced motion (user preference + OS preference) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 0.5rem;
+    border: 1.5px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ui-btn:disabled,
+  .ui-btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .ui-btn-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
+  .ui-btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .ui-btn-secondary {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .ui-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-3);
+  }
+
+  .ui-btn-ghost {
+    background-color: transparent;
+    color: var(--text);
+    border-color: transparent;
+  }
+  .ui-btn-ghost:hover:not(:disabled) {
+    background-color: var(--surface-2);
+  }
+
+  .ui-btn-danger {
+    background-color: var(--danger);
+    color: var(--on-danger);
+    border-color: var(--danger);
+  }
+  .ui-btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+    border-color: var(--danger-hover);
+  }
+
+  .ui-btn-sm {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .ui-btn-lg {
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .ui-input,
+  .ui-textarea,
+  .ui-select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .ui-textarea {
+    min-height: 7rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .ui-input::placeholder,
+  .ui-textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+  .ui-input:focus,
+  .ui-textarea:focus,
+  .ui-select:focus {
+    border-color: var(--primary);
+  }
+  .ui-input[aria-invalid="true"],
+  .ui-textarea[aria-invalid="true"],
+  .ui-select[aria-invalid="true"] {
+    border-color: var(--danger);
+    border-width: 2px;
+  }
+  .ui-input:disabled,
+  .ui-textarea:disabled,
+  .ui-select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .ui-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ui-label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+    color: var(--text);
+  }
+
+  /* Skip link: visually hidden until focused */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    border-radius: 0 0 0.5rem 0.5rem;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* High-contrast: strengthen interactive outlines and link affordances */
+  [data-contrast="high"] a:not(.ui-btn):not(.no-underline) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  [data-contrast="high"] .ui-btn,
+  [data-contrast="high"] .ui-input,
+  [data-contrast="high"] .ui-textarea,
+  [data-contrast="high"] .ui-select,
+  [data-contrast="high"] .ui-card {
+    border-width: 2px;
+  }
+}
